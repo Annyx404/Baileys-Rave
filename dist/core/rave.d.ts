@@ -1,0 +1,50 @@
+import { AuthFactory } from '../factories/auth-factory';
+import { MeshFactory } from '../factories/mesh-factory';
+import { UserFactory } from '../factories/user-factory';
+import { RaveConfig } from '../schemas/public';
+import { ThreadFactory } from '../factories/thread-factory';
+import { VideoFactory } from '../factories/video-factory';
+import { DisneyFactory } from '../factories/disney-factory';
+export declare class Rave {
+    private __config?;
+    private __http;
+    private __authFactory?;
+    private __userFactory?;
+    private __meshFactory?;
+    private __threadFactory?;
+    private __videoFactory?;
+    private __disneyFactory?;
+    constructor(config?: RaveConfig);
+    get token(): string;
+    get JWT(): string;
+    get auth(): AuthFactory;
+    get account(): {
+        acceptDataPolicy: number;
+        acceptPrivacy: number;
+        acceptTos: number;
+        acceptWebIndexing: number;
+        gender: string;
+        pornScore: number;
+        userScore: number;
+        yearOfBirth: number;
+        avatar: string;
+        country: string;
+        id: number;
+        lat: number;
+        lng: number;
+        name: string;
+        displayName?: string | undefined;
+        handle?: string | undefined;
+        lang?: string | undefined;
+    };
+    get user(): UserFactory;
+    get mesh(): MeshFactory;
+    get thread(): ThreadFactory;
+    get video(): VideoFactory;
+    get disney(): DisneyFactory;
+    get proxy(): string | undefined;
+    set proxy(proxy: string);
+    offProxy: () => void;
+    proxyIsAlive: () => Promise<boolean>;
+}
+//# sourceMappingURL=rave.d.ts.map
